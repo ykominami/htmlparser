@@ -57,8 +57,11 @@ This is a Python HTML scraper package that parses saved HTML pages from various 
 - `"fanza_doujin_basket"` → `FanzaDoujinBasketScraper`
 - `"fanza_doujin_purchased"` → `FanzaDoujinPurchasedScraper`
 - `"amazon_saved_cart"` → `AmazonSavedCartScraper`
+- `"amazon_orders"` → `AmazonOrdersScraper`
 
 **Adding a new scraper:** Create a new file in `src/htmlparser/`, subclass `Scraper`, implement `scrape()` and `add_assoc()`, then register the mode string in `Subapp.create_scraper()` in `subapp.py`. The `add_assoc()` method calls `Scraper._add_assoc(self.links_assoc, key, sequence, work_info.to_assoc())` where `key` is a unique identifier (e.g., `course_id`, `content_id`).
+
+**`WorkInfo` placement:** In some scrapers (`UdemyScraper`, `KUScraper`, `FanzaDoujinPurchasedScraper`) `WorkInfo` is an inner class; in others (`AmazonSavedCartScraper`, `FanzaDoujinBasketScraper`, `AmazonOrdersScraper`) it is a module-level class. Both patterns work; module-level placement is required when the class needs to be referenced by YAML tags in `db_loadx()`.
 
 **YAML config keys** (read by `TopConfigDb`):
 - `db_file` — filename of the YAML DB relative to the config file's directory
